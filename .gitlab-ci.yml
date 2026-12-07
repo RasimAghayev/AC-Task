@@ -1,7 +1,80 @@
 stages:
-  - validate
+  - test
+  - lint
+  - audit
+  - build
 
-validate:
-  image: alpine:3.20
+variables:
+  COMPOSER_CACHE_DIR: "/tmp/composer-cache"
+  POSTGRES_DB: test_db
+  POSTGRES_USER: test_user
+  POSTGRES_PASSWORD: test_password
+
+.default-before-script: &default-before-script
+  - apt-get update && apt-get install -y git unzip libpq-dev libzip-dev
+  - docker-php-ext-install pdo_pgsql zip
+  - curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+
+test-backend:
+  stage: test
+  image: php:8.5-cli
+  before_script:
+    - *default-before-script
+    - cd src/be && composer install --no-interaction --prefer-dist --no-progress
   script:
-    - echo CI_VALIDATION_OK
+    - cd src/be && vendor/bin/phpunit --colors=always
+  coverage: '/Code Coverage Report:.*?(\d+\.\d+%)/'
+
+test-frontend:
+  stage: test
+  image: node:26-alpine
+  before_script:
+    - cd src/fe && npm ci --no-audit --no-fund
+  script:
+    - cd src/fe && npm run test --if-present
+
+lint-backend:
+  stage: lint
+  image: php:8.5-cli
+  before_script:
+    - *default-before-script
+    - cd src/be && composer install --no-interaction --prefer-dist --no-progress
+  script:
+    - cd src/be && vendor/bin/pint --test
+
+lint-frontend:
+  stage: lint
+  image: node:26-alpine
+  before_script:
+    - cd src/fe && npm ci --no-audit --no-fund
+  script:
+    - cd src/fe && npm run lint
+
+audit-backend:
+  stage: audit
+  image: php:8.5-cli
+  before_script:
+    - *default-before-script
+    - cd src/be && composer install --no-interaction --prefer-dist --no-progress
+  script:
+    - cd src/be && composer audit --no-interaction
+
+audit-frontend:
+  stage: audit
+  image: node:26-alpine
+  before_script:
+    - cd src/fe && npm ci --no-audit --no-fund
+  script:
+    - cd src/fe && npm audit --audit-level=high
+
+build-frontend:
+  stage: build
+  image: node:26-alpine
+  before_script:
+    - cd src/fe && npm ci --no-audit --no-fund
+  script:
+    - cd src/fe && npm run build
+  artifacts:
+    paths:
+      - src/fe/dist/
+    expire_in: 1 hour
