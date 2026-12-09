@@ -60,3 +60,10 @@
 # The state of the stack (R92): the local environment file, the data of the
 # databases and the documents of the frontend.
 /var/
+
+# Repo standards: secrets and IDE artifacts (CLAUDE.md)
+*.pem
+id_rsa*
+id_ed25519*
+.idea/
+
