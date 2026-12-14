@@ -2,7 +2,7 @@
 #
 # The base image is pinned by digest.
 
-FROM nginx:stable-alpine@sha256:901e593c95dc85f5a729f5765516321366ef4ac401821431d408897e95287d0a
+FROM nginx:stable-alpine@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
 
 ADD ./server/nginx/default.conf /etc/nginx/conf.d/default.conf
 
