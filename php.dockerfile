@@ -5,7 +5,7 @@
 # copied into the image, so the container needs no bind mount of the
 # repository. Every bind mount of the compose stack lives under var/ (R92).
 
-FROM php:8.5-fpm@sha256:baf3ea13a8207fa18e1011bad1016e8b5e59fc974c6966d0efa6f36a16f875f0 AS base
+FROM php:8.5-fpm@sha256:e81fa4b7089f932d3e23969ce12ba0b562e0dd30043cbea8f4247fad895abbf2 AS base
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
         libpng-dev \
