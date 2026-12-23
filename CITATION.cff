@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "AC-Task"
+abstract: "Task management API: Laravel 12 backend (PHP 8.3, PostgreSQL, Sanctum + JWT, l5-swagger docs) + React/Vite/TypeScript/shadcn frontend; Docker-only stack"
+type: software
+authors:
+  - family-names: "Aghayev"
+    given-names: "Rasim"
+repository-code: "https://github.com/RasimAghayev/AC-Task"
+license: MIT
+version: "0.1.0"
+date-released: "2026-12-15"
+keywords: []

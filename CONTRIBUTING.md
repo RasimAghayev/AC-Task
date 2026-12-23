@@ -14,10 +14,10 @@ before opening a pull request.
 
 ## Pull Request Workflow
 
-1. Create a branch named `phase-<n>/<topic>` (for example `phase-1/docs-api`).
+1. Create a branch from `test` named `<type>/<issue>-<slug>` (for example `feat/12-task-filters`), where `<type>` is one of `feat`, `fix`, `chore`, `docs`, `test`, `refactor`, `perf`, `ci`, `build`, `style`, `security`, `sync`. The `branch-flow-guard` check enforces this pattern for pull requests into `test`.
 2. Make your change. Keep commits scoped to a single concern.
 3. Commit with conventional commits (e.g. `docs: ...`, `feat: ...`, `fix: ...`).
-4. Rebase onto `main` before merging (rebase-merge; avoid merge commits).
+4. Open the pull request into `test`. Promotions `test` → `preview` → `main` use merge commits.
 5. Delete the feature branch after it is merged.
 
 ## Coding Standards

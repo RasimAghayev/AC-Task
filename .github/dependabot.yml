@@ -6,6 +6,7 @@ updates:
       interval: "weekly"
       day: "monday"
       time: "06:00"
+    cooldown: { default-days: 7 }
     target-branch: "preview"
     open-pull-requests-limit: 10
     labels:
@@ -21,6 +22,7 @@ updates:
       interval: "weekly"
       day: "monday"
       time: "06:00"
+    cooldown: { default-days: 7 }
     target-branch: "preview"
     open-pull-requests-limit: 10
     labels:
@@ -36,6 +38,7 @@ updates:
       interval: "weekly"
       day: "monday"
       time: "06:00"
+    cooldown: { default-days: 7 }
     target-branch: "preview"
     open-pull-requests-limit: 5
     labels:
@@ -50,6 +53,7 @@ updates:
       interval: "weekly"
       day: "monday"
       time: "06:00"
+    cooldown: { default-days: 7 }
     target-branch: "preview"
     open-pull-requests-limit: 5
     labels:
