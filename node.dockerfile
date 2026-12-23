@@ -7,6 +7,9 @@
 FROM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS base
 
 WORKDIR /var/www/html/fe
+# WORKDIR creates the directory as root. The non-root `node` user must own it
+# to write node_modules.
+RUN chown node:node /var/www/html/fe
 
 # The dependency layer. The lock file alone decides the tree, so the layer is
 # reused whenever only the code changes. Installed as the non-root `node` user

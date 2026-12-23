@@ -11,7 +11,7 @@ The repository holds two parts:
 
 | Part | Path | What it is |
 |---|---|---|
-| The API | `src/be` | Laravel 12 on PHP 8.3, PostgreSQL, a token of Sanctum and a token of JWT |
+| The API | `src/be` | Laravel 12 on PHP 8.4, PostgreSQL, a token of Sanctum and a token of JWT |
 | The frontend | `src/fe` | React with Vite, TypeScript, Tailwind and shadcn |
 
 The API is described by the annotations of the controllers, and the
@@ -147,12 +147,12 @@ pinned to a commit hash so the tag cannot move under the pipeline.
 
 | Part | Choice |
 |---|---|
-| Language | PHP 8.3, the image runs 8.3 |
-| Framework | Laravel 11.57 |
+| Language | PHP 8.4, the image runs 8.5 |
+| Framework | Laravel 12 |
 | Database | PostgreSQL 16 and MongoDB 7 |
 | Authentication | Sanctum for the session of the frontend, JWT for the token of the API |
 | Documentation | l5-swagger 8.6, the annotations of the controllers |
-| Tests | PHPUnit 11, Laravel Pint as the linter |
+| Tests | PHPUnit 13, Laravel Pint as the linter |
 | Frontend | React 18, Vite 5, TypeScript, Tailwind, shadcn |
 
 The base images are pinned by digest, so a rebuild of the project uses the
