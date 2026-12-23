@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 namespace App\Http\Controllers\Tasks\Repositories;
 
@@ -19,11 +19,6 @@ class TaskRepository implements TaskRepositoryInterface
 
     /**
      * Get filtered tasks with pagination
-     *
-     * @param array $queryItems
-     * @param bool $includeUser
-     * @param int $perPage
-     * @return LengthAwarePaginator
      */
     public function getFilteredTasks(array $queryItems, bool $includeUser, int $perPage): LengthAwarePaginator
     {
@@ -53,8 +48,6 @@ class TaskRepository implements TaskRepositoryInterface
     /**
      * Find task by ID
      *
-     * @param int $id
-     * @return Task
      * @throws ModelNotFoundException
      */
     public function findOrFail(int $id): Task
@@ -84,11 +77,6 @@ class TaskRepository implements TaskRepositoryInterface
 
     /**
      * Get task statistics report
-     *
-     * @param array $queryItems
-     * @param bool $includeUser
-     * @param int|null $userId
-     * @return array
      */
     public function getTasksReport(array $queryItems, bool $includeUser, ?int $userId = null): array
     {
@@ -119,15 +107,12 @@ class TaskRepository implements TaskRepositoryInterface
             'by_priority' => $priorityReport,
             'by_repeat_type' => $repeatReport,
             'generated_at' => now()->toIso8601String(),
-            'user_id' => $userId
+            'user_id' => $userId,
         ];
     }
 
     /**
      * Build status report
-     *
-     * @param $query
-     * @return array
      */
     private function _buildStatusReport($query): array
     {
@@ -145,14 +130,12 @@ class TaskRepository implements TaskRepositoryInterface
                 'color' => $status->color(),
             ];
         }
+
         return $statusReport;
     }
 
     /**
      * Build priority report
-     *
-     * @param $query
-     * @return array
      */
     private function _buildPriorityReport($query): array
     {
@@ -170,14 +153,12 @@ class TaskRepository implements TaskRepositoryInterface
                 'color' => $priority->color(),
             ];
         }
+
         return $priorityReport;
     }
 
     /**
      * Build repeat report
-     *
-     * @param $query
-     * @return array
      */
     private function _buildRepeatReport($query): array
     {
@@ -196,6 +177,7 @@ class TaskRepository implements TaskRepositoryInterface
                 'color' => $repeatType->color(),
             ];
         }
+
         return $repeatReport;
     }
 }

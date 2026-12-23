@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 declare(strict_types=1);
 
@@ -20,11 +20,6 @@ class TaskService implements TaskServiceInterface
 
     /**
      * Get filtered tasks with pagination
-     *
-     * @param Request $request
-     * @param bool $includeUser
-     * @param int $perPage
-     * @return LengthAwarePaginator
      */
     public function getTasks(Request $request, bool $includeUser, int $perPage): LengthAwarePaginator
     {
@@ -64,12 +59,6 @@ class TaskService implements TaskServiceInterface
         });
     }
 
-    /**
-     * @param Request $request
-     * @param bool $includeUser
-     * @param int|null $userId
-     * @return array
-     */
     public function getTasksReport(Request $request, bool $includeUser, ?int $userId = null): array
     {
         $filter = new TaskFilters;

@@ -68,6 +68,12 @@ jobs:
           cp .env.example var/.env
           echo "DB_PASSWORD=ci-only-value" >> var/.env
 
+      - name: Create the output directory of the frontend
+        # The build runs as the non-root `node` user (uid 1000) of the image and
+        # writes into the bind mount var/fe. Docker would create a missing mount
+        # source as root, so the directory is created up front for that user.
+        run: sudo install -d -o 1000 -g 1000 var/fe
+
       - name: Build the image of the frontend
         run: docker compose --env-file var/.env build node
 
